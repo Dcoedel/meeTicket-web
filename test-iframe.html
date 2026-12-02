@@ -10,7 +10,7 @@
     :root {
       --bg: #0c0e14; --panel: #12141c; --card: #171a24; --border: rgba(255,255,255,.08);
       --text: #f0f2f5; --muted: #9aa0ad; --brand: #6c63ff;
-      --view_item: #4aa3ff; --add_to_cart: #f0b429; --begin_checkout: #a78bfa; --purchase: #34d399;
+      --view_item: #4aa3ff; --select_item: #f472b6; --add_to_cart: #f0b429; --begin_checkout: #a78bfa; --purchase: #34d399;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
@@ -73,6 +73,7 @@
       <div class="sub">Demo analítica · la tienda real embebida en <code>meeticket.app</code> · eventos en directo →</div>
       <div class="legend">
         <span><i class="dot" style="background:var(--view_item)"></i>view_item</span>
+        <span><i class="dot" style="background:var(--select_item)"></i>select_item</span>
         <span><i class="dot" style="background:var(--add_to_cart)"></i>add_to_cart</span>
         <span><i class="dot" style="background:var(--begin_checkout)"></i>begin_checkout</span>
         <span><i class="dot" style="background:var(--purchase)"></i>purchase</span>
@@ -123,9 +124,9 @@
     var STORE_ORIGIN = 'https://panel.meeticket.app';
     // Por defecto se abre el LISTADO de eventos; ?ev=<eventId> pre-carga una ficha concreta.
     var DEFAULT_SRC = STORE_ORIGIN + '/eventos';
-    var COLORS = { view_item: 'var(--view_item)', add_to_cart: 'var(--add_to_cart)', begin_checkout: 'var(--begin_checkout)', purchase: 'var(--purchase)' };
-    var ORDER = ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'];
-    var counts = { view_item: 0, add_to_cart: 0, begin_checkout: 0, purchase: 0 };
+    var COLORS = { view_item: 'var(--view_item)', select_item: 'var(--select_item)', add_to_cart: 'var(--add_to_cart)', begin_checkout: 'var(--begin_checkout)', purchase: 'var(--purchase)' };
+    var ORDER = ['view_item', 'select_item', 'add_to_cart', 'begin_checkout', 'purchase'];
+    var counts = { view_item: 0, select_item: 0, add_to_cart: 0, begin_checkout: 0, purchase: 0 };
 
     var iframe = document.getElementById('store');
     var input = document.getElementById('src');
@@ -184,7 +185,7 @@
       var color = COLORS[ev] || 'var(--brand)';
       var items = Array.isArray(p.items) ? p.items : [];
       var itemLine = items.map(function (it) {
-        return (it.item_name || it.item_id || '?') + (it.quantity ? ' ×' + it.quantity : '') + (it.price != null ? ' · ' + it.price + '€' : '');
+        return (it.item_name || it.item_id || '?') + (it.item_variant ? ' · ' + it.item_variant : '') + (it.quantity ? ' ×' + it.quantity : '') + (it.price != null ? ' · ' + it.price + '€' : '');
       }).join(' · ');
 
       var kv = [];
@@ -219,7 +220,7 @@
     document.getElementById('list').onclick = function () { setSrc(STORE_ORIGIN + '/eventos'); };
     document.getElementById('clear').onclick = function () {
       Array.prototype.slice.call(feed.querySelectorAll('.evt')).forEach(function (n) { n.remove(); });
-      counts = { view_item: 0, add_to_cart: 0, begin_checkout: 0, purchase: 0 }; renderCounts(); empty.style.display = '';
+      counts = { view_item: 0, select_item: 0, add_to_cart: 0, begin_checkout: 0, purchase: 0 }; renderCounts(); empty.style.display = '';
     };
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('load').click(); });
 

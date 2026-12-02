@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meeTicket — Contacto / Contact</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container doc">
+      <a href="/" class="logo"><h1>meeTicket</h1></a>
+
+      <div class="lang-switch">
+        <button class="active" onclick="showLang('es', event)">Español</button>
+        <button onclick="showLang('en', event)">English</button>
+      </div>
+
+      <!-- ═══ ESPAÑOL ═══ -->
+      <div id="es">
+        <h2>Contacto</h2>
+        <p>Escríbenos al correo que corresponda a tu consulta:</p>
+
+        <div class="contact-box">
+          <a href="mailto:soporte@meeticket.app">soporte@meeticket.app</a>
+          <p>Soporte y atención al usuario, quejas y reclamaciones.</p>
+        </div>
+        <div class="contact-box">
+          <a href="mailto:legal@meeticket.app">legal@meeticket.app</a>
+          <p>Asuntos legales, denuncias de contenido e infracciones.</p>
+        </div>
+        <div class="contact-box">
+          <a href="mailto:privacidad@meeticket.app">privacidad@meeticket.app</a>
+          <p>Privacidad y ejercicio de derechos de protección de datos.</p>
+        </div>
+
+        <div class="section">
+          <h3>Titular</h3>
+          <p>
+            MEETICKET EVENTOS, S.L.<br />
+            NIF: B05675392<br />
+            Domicilio social: Callejón Bouza 1, planta 1, oficina 5, 38002 Santa Cruz de Tenerife, España
+          </p>
+        </div>
+      </div>
+
+      <!-- ═══ ENGLISH ═══ -->
+      <div id="en" class="hidden">
+        <h2>Contact</h2>
+        <p>Write to the address that matches your request:</p>
+
+        <div class="contact-box">
+          <a href="mailto:soporte@meeticket.app">soporte@meeticket.app</a>
+          <p>User support, complaints and claims.</p>
+        </div>
+        <div class="contact-box">
+          <a href="mailto:legal@meeticket.app">legal@meeticket.app</a>
+          <p>Legal matters, content reports and infringements.</p>
+        </div>
+        <div class="contact-box">
+          <a href="mailto:privacidad@meeticket.app">privacidad@meeticket.app</a>
+          <p>Privacy and data protection rights.</p>
+        </div>
+
+        <div class="section">
+          <h3>Owner</h3>
+          <p>
+            MEETICKET EVENTOS, S.L.<br />
+            Tax ID (NIF): B05675392<br />
+            Registered office: Callejón Bouza 1, planta 1, oficina 5, 38002 Santa Cruz de Tenerife, España
+          </p>
+        </div>
+      </div>
+
+      <footer class="doc-footer">
+        <span class="wordmark">meeTicket</span>
+        <a href="/privacy/">Política de Privacidad</a>
+        <a href="/terms/">Términos de Uso</a>
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/contacto/">Contacto</a>
+        <span class="doc-copy">© 2026 MEETICKET EVENTOS, S.L.</span>
+      </footer>
+    </div>
+
+    <script>
+      function showLang(lang, ev) {
+        document.getElementById('es').classList.toggle('hidden', lang !== 'es');
+        document.getElementById('en').classList.toggle('hidden', lang !== 'en');
+        document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.remove('active'));
+        ev.target.classList.add('active');
+      }
+    </script>
+  </body>
+</html>
