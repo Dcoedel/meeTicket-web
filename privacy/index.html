@@ -22,7 +22,7 @@
 
     <!-- ═══ ESPAÑOL ═══ -->
     <div id="es">
-      <p class="date">Última actualización: 4 de diciembre de 2026</p>
+      <p class="date">Última actualización: 6 de diciembre de 2026</p>
 
       <h2>Política de Privacidad</h2>
 
@@ -39,7 +39,14 @@
         <p><strong>Datos de grupos y planes:</strong> los grupos y planes que creas o a los que te unes y los mensajes que envías en ellos (capa social, solo para mayores de 18 años).</p>
         <p><strong>Datos de compra:</strong> historial de pedidos y entradas compradas. En la tienda web la compra <strong>requiere una cuenta</strong> (acceso mediante enlace mágico o código enviado a tu email); tratamos el email de la cuenta, el pedido y la atribución de origen (parámetros <em>utm</em>/<em>ref</em> de la URL, 30 días). Los datos de tarjeta se procesan <strong>íntegramente en Stripe</strong> y nunca pasan por nuestros servidores (Stripe usa las cookies <em>__stripe_mid</em>/<em>__stripe_sid</em> para el pago y la prevención de fraude).</p>
         <p><strong>Analítica de la tienda web (solo con tu consentimiento):</strong> si lo aceptas en el banner de cookies, usamos Google Analytics 4 (vía Google Tag Manager) y Microsoft Clarity para medir el uso de forma agregada, y enviamos a Meta un evento de conversión (Meta Conversions API) <strong>sin tu nombre ni tu email</strong> —solo señales técnicas como la dirección IP, el navegador y, si llegaste desde un anuncio, su identificador—. Sin tu consentimiento no cargamos esos scripts ni enviamos ese evento. Puedes cambiar tu elección en el banner o en la <a href="https://panel.meeticket.app/cookies">política de cookies</a> de la tienda. Cuando la tienda se muestra <strong>embebida</strong> en el sitio de un organizador, las cookies de sesión y de consentimiento pueden no persistir por las restricciones del navegador a las cookies de terceros; por eso el inicio de sesión se completa en una pestaña propia.</p>
-        <p><strong>Datos de ubicación:</strong> «¿Y si nos encontramos?» (en el chat de un meet) existe para facilitar que tú y tu meet os encontréis entre la multitud de un evento. Solo funciona durante el horario del evento, en primer plano y con tu permiso explícito, y únicamente si ambas personas activan la función y aceptan el encuentro. Tu ubicación se comparte únicamente con la persona de tu meet. La otra persona nunca ve tu ubicación ni tus coordenadas: solo la distancia aproximada en metros y una flecha de dirección hacia ti; la brújula de tu teléfono se usa en tu propio dispositivo para orientar esa flecha y no sale de él. Tus coordenadas se procesan en memoria temporal y caducan a los 30 segundos, no se almacenan en nuestra base de datos ni se ceden a terceros, y el estado del encuentro se descarta automáticamente tras el evento. La geolocalización para verificar tu presencia en un evento sigue siendo igualmente voluntaria.</p>
+        <p><strong>Datos de ubicación:</strong> la app usa tu ubicación solo con la app abierta y si le das permiso; nunca en segundo plano. Hay tres usos:</p>
+        <ul>
+          <li><strong>Presencia en eventos públicos:</strong> para desbloquear el chat con tus meets, la app comprueba si estás a menos de 500 metros del recinto, con la app abierta y durante el evento (desde una hora antes del inicio hasta una hora después del final). No guardamos tus coordenadas: solo una marca de «presente» que caduca a las 3 horas.</li>
+          <li><strong>«¿Y si nos encontramos?»:</strong> comparte tu posición en directo solo mientras la pantalla está abierta y si los dos lo aceptáis. Cada envío caduca a los 30 segundos y no se guarda en nuestra base de datos. La otra persona nunca ve tus coordenadas: solo la distancia aproximada y una flecha de dirección; la brújula de tu teléfono orienta esa flecha en tu propio dispositivo y no sale de él.</li>
+          <li><strong>Ubicación enviada como mensaje:</strong> en un chat o en un grupo puedes enviar tu ubicación. Es un punto fijo que tú eliges enviar, no un seguimiento. Se guarda con el mensaje hasta que lo eliminas, o hasta que se elimina el grupo o tu cuenta.</li>
+        </ul>
+        <p>No cedemos tu ubicación a terceros.</p>
+        <p><strong>Contactos:</strong> al invitar a alguien desde tus contactos, eres tú quien elige a la persona en el selector de tu teléfono; meeTicket no lee ni envía tu agenda. El número que eliges solo se usa en tu teléfono para preparar el mensaje de invitación.</p>
         <p><strong>Datos de comunicación:</strong> mensajes de chat. Se transmiten cifrados (TLS) y se almacenan cifrados en reposo. No están cifrados de extremo a extremo: el equipo de moderación puede acceder a ellos únicamente para atender una denuncia, y cada acceso queda registrado.</p>
         <p><strong>Datos técnicos:</strong> tipo de dispositivo, sistema operativo, tokens de notificaciones push.</p>
       </div>
@@ -62,7 +69,7 @@
           <li>Para la parte social (mayores de 18 años): mostrar tu perfil (fotos, nombre, bio e intereses) a otros asistentes del mismo evento e indicar cuántos intereses tenéis en común.</li>
           <li>Permitir la creación de grupos y planes entre asistentes (mayores de 18 años).</li>
           <li>Permitir la comunicación entre usuarios y moderar las denuncias de abuso.</li>
-          <li>Verificar tu presencia en eventos mediante geolocalización.</li>
+          <li>Comprobar, con la app abierta, que estás en un evento público para desbloquear el chat con tus meets.</li>
           <li>Enviar notificaciones sobre tus entradas, tus meets y eventos.</li>
           <li>Prevenir fraude y garantizar la seguridad de la plataforma.</li>
         </ul>
@@ -100,7 +107,7 @@
           <li>Datos de cuenta: mientras la cuenta esté activa.</li>
           <li>Mensajes de chat: se conservan mientras tu cuenta esté activa para que puedas retomar tus conversaciones. Los chats no caducan automáticamente y puedes eliminar tus propios mensajes en cualquier momento.</li>
           <li>Al eliminar tu cuenta: se elimina al momento y no se puede recuperar. Borramos tu perfil, tus fotos y tus mensajes (con sus fotos, vídeos y audios), y pierdes el acceso a tus entradas. Conservamos sin tu nombre los pedidos y entradas que la ley nos obliga a guardar, y las copias de seguridad se renuevan en un máximo de 30 días.</li>
-          <li>Datos de geolocalización: solo en memoria temporal (Redis con TTL de 30 segundos), nunca almacenados permanentemente.</li>
+          <li>Datos de ubicación: la marca de presencia caduca a las 3 horas y cada posición de «¿Y si nos encontramos?» a los 30 segundos; la ubicación que envías como mensaje se conserva con el mensaje hasta que lo eliminas, o hasta que se elimina el grupo o tu cuenta.</li>
           <li>Facturas: 5 años (obligación legal).</li>
           <li>Logs de seguridad: 12 meses.</li>
         </ul>
@@ -135,7 +142,7 @@
 
     <!-- ═══ ENGLISH ═══ -->
     <div id="en" class="hidden">
-      <p class="date">Last updated: December 4, 2026</p>
+      <p class="date">Last updated: December 6, 2026</p>
 
       <h2>Privacy Policy</h2>
 
@@ -152,7 +159,14 @@
         <p><strong>Group and plan data:</strong> the groups and plans you create or join and the messages you send in them (social layer, 18+ only).</p>
         <p><strong>Purchase data:</strong> order history and purchased tickets. In the web store, purchases <strong>require an account</strong> (sign-in via magic link or a code sent to your email); we process the account email, the order and origin attribution (<em>utm</em>/<em>ref</em> URL parameters, 30 days). Payment card data is processed <strong>entirely by Stripe</strong> and never touches our servers (Stripe uses the <em>__stripe_mid</em>/<em>__stripe_sid</em> cookies for payment and fraud prevention).</p>
         <p><strong>Web store analytics (only with your consent):</strong> if you accept it in the cookie banner, we use Google Analytics 4 (via Google Tag Manager) and Microsoft Clarity for aggregate usage measurement, and we send Meta a conversion event (Meta Conversions API) <strong>without your name or email</strong> —only technical signals such as IP address, browser and, if you arrived from an ad, its identifier—. Without your consent we load neither those scripts nor send that event. You can change your choice in the banner or in the store's <a href="https://panel.meeticket.app/cookies">cookie policy</a>. When the store is shown <strong>embedded</strong> on an organizer's site, session and consent cookies may not persist due to browser restrictions on third-party cookies; that is why sign-in completes in its own tab.</p>
-        <p><strong>Location data:</strong> "What if we meet?" (in the chat with a meet) exists to help you and your meet find each other in the crowd at an event. It only works during the event's hours, in the foreground and with your explicit permission, and only if both people activate the feature and accept the meetup. Your location is shared only with your meet. The other person never sees your location or your coordinates: only the approximate distance in meters and a directional arrow pointing toward you; your phone's compass is used on your own device to orient that arrow and never leaves it. Your coordinates are processed in temporary memory and expire after 30 seconds, are not stored in our database or shared with third parties, and the meetup state is automatically discarded after the event. Geolocation to verify your presence at an event remains equally voluntary.</p>
+        <p><strong>Location data:</strong> the app uses your location only while it is open and with your permission; never in the background. There are three uses:</p>
+        <ul>
+          <li><strong>Presence at public events:</strong> to unlock the chat with your meets, the app checks whether you are within 500 metres of the venue, while the app is open and during the event (from one hour before it starts until one hour after it ends). We do not store your coordinates: only a "present" mark that expires after 3 hours.</li>
+          <li><strong>"What if we meet?":</strong> shares your live position only while the screen is open and if you both accept. Each update expires after 30 seconds and is not stored in our database. The other person never sees your coordinates: only the approximate distance and a direction arrow; your phone's compass points that arrow on your own device and never leaves it.</li>
+          <li><strong>Location sent as a message:</strong> in a chat or a group you can send your location. It is a fixed point that you choose to send, not tracking. It is kept with the message until you delete it, or until the group or your account is deleted.</li>
+        </ul>
+        <p>We do not share your location with third parties.</p>
+        <p><strong>Contacts:</strong> when you invite someone from your contacts, you choose the person in your phone's picker; meeTicket does not read or upload your address book. The number you pick is only used on your phone to prepare the invitation message.</p>
         <p><strong>Communication data:</strong> Chat messages. Transmitted encrypted (TLS) and stored encrypted at rest. They are not end-to-end encrypted: the moderation team may access them solely to handle a report, and each access is logged.</p>
         <p><strong>Technical data:</strong> device type, operating system, push notification tokens.</p>
       </div>
@@ -175,7 +189,7 @@
           <li>For the social features (18+): showing your profile (photos, name, bio, and interests) to other attendees of the same event and showing how many interests you have in common.</li>
           <li>Enable the creation of groups and plans between attendees (18+).</li>
           <li>Enable communication between users and moderate abuse reports.</li>
-          <li>Verify your presence at events through geolocation.</li>
+          <li>Check, while the app is open, that you are at a public event to unlock the chat with your meets.</li>
           <li>Send notifications about your tickets, your meets, and events.</li>
           <li>Prevent fraud and ensure platform security.</li>
         </ul>
@@ -213,7 +227,7 @@
           <li>Account data: as long as the account is active.</li>
           <li>Chat messages: kept while your account is active so you can pick your conversations back up. Chats do not expire automatically and you can delete your own messages at any time.</li>
           <li>When you delete your account: it is deleted immediately and can't be recovered. We erase your profile, your photos and your messages (including their photos, videos and audio), and you lose access to your tickets. We keep, without your name, the orders and tickets the law requires us to retain, and backups are renewed within a maximum of 30 days.</li>
-          <li>Geolocation data: only in temporary memory (Redis with 30-second TTL), never stored permanently.</li>
+          <li>Location data: the presence mark expires after 3 hours and each "What if we meet?" position after 30 seconds; a location you send as a message is kept with the message until you delete it, or until the group or your account is deleted.</li>
           <li>Invoices: 5 years (legal obligation).</li>
           <li>Security logs: 12 months.</li>
         </ul>
