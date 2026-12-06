@@ -28,8 +28,10 @@
     .legend span { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     .controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .controls input {
-      flex: 1; min-width: 240px; background: var(--card); border: 1px solid var(--border); color: var(--text);
+    /* Solo el campo de la URL se estira. Antes la regla era `.controls input` y alcanzaba también al selector de color y
+       a la casilla del acento (min-width 240px) → en móvil la página medía 580 px y se arrastraba de lado. */
+    .controls #src {
+      flex: 1 1 240px; min-width: 0; background: var(--card); border: 1px solid var(--border); color: var(--text);
       border-radius: 9px; padding: 8px 11px; font-size: 13px;
     }
     .controls button {
@@ -59,10 +61,17 @@
     .evt pre { margin: 7px 0 0; font-size: 11px; line-height: 1.45; color: #cdd2db; white-space: pre-wrap; word-break: break-word;
       background: #0e1016; border: 1px solid var(--border); border-radius: 8px; padding: 8px; max-height: 220px; overflow: auto; }
     footer { flex: none; padding: 8px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; background: var(--panel); }
+    /* Móvil: como una web real que incrusta la tienda. La página se desplaza entera (sin alto fijo ni scroll oculto), el
+       recuadro toma la altura que le pide la tienda (mt-embed:height, igual que el snippet de Absurdia) y el panel de
+       analítica va debajo, con su propio alto, sin solaparse con el pie. */
     @media (max-width: 820px) {
+      html, body { height: auto; }
+      body { display: block; overflow: visible; }
       main { flex-direction: column; }
-      .stage { flex: none; height: 52vh; border-right: 0; border-bottom: 1px solid var(--border); }
-      aside { max-width: none; }
+      .stage { flex: none; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .stage iframe { height: 620px; }
+      aside { min-width: 0; max-width: none; }
+      .feed { max-height: 60vh; }
     }
   </style>
 </head>
@@ -209,9 +218,30 @@
       feed.insertBefore(div, feed.firstChild === empty ? null : feed.firstChild);
     }
 
+    // Auto-altura en móvil (como el snippet de Absurdia): el recuadro mide lo que pide la tienda y la página se desplaza
+    // entera, sin scroll dentro del iframe. En escritorio el recuadro sigue ocupando la columna izquierda.
+    var narrow = window.matchMedia('(max-width: 820px)');
+    var lastHeight = 0;
+    var in3ds = false; // ventana del banco (3D Secure) abierta: el recuadro ocupa la pantalla
+    function applyHeight() {
+      if (in3ds) { iframe.style.height = narrow.matches ? window.innerHeight + 'px' : ''; return; }
+      iframe.style.height = narrow.matches && lastHeight ? lastHeight + 'px' : '';
+    }
+    window.addEventListener('resize', function () { if (in3ds) applyHeight(); });
+    if (narrow.addEventListener) narrow.addEventListener('change', applyHeight);
+
     window.addEventListener('message', function (e) {
       if (e.origin !== STORE_ORIGIN) return;              // solo la tienda real
       var d = e.data;
+      if (d && d.type === 'mt-embed:height' && typeof d.height === 'number') { lastHeight = d.height; applyHeight(); return; }
+      // 3D Secure (docs/embed-3ds-para-webs-que-incrustan.md): al abrirse, recuadro a la vista y con el alto de la
+      // pantalla; al cerrarse, vuelve a la última altura que pidió la tienda.
+      if (d && d.type === 'mt-embed:3ds') {
+        in3ds = d.active === true;
+        applyHeight();
+        if (in3ds) iframe.scrollIntoView({ block: 'start' });
+        return;
+      }
       if (!d || d.source !== 'meeticket') return;         // solo el puente GA4
       addEvent(d);
     });
