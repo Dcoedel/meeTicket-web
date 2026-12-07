@@ -99,6 +99,10 @@
         <option value="">Colores de siempre</option><option value="light">Claro</option><option value="dark">Oscuro</option>
         <option value="transparent">Transparente</option>
       </select>
+      <select id="consent" title="Cookies de ESTA página: se pasan a la tienda con mt-embed:consent (docs/embed-consentimiento-para-webs-que-incrustan.md). Para volver a «sin responder» abre una pestaña nueva: la tienda recuerda la decisión en la pestaña.">
+        <option value="">Cookies: sin responder</option><option value="granted">Cookies: aceptadas</option>
+        <option value="denied">Cookies: rechazadas</option>
+      </select>
       <label class="accent" title="Color de acento (?accent)"><input id="accentOn" type="checkbox" /> Acento
         <input id="accent" type="color" value="#ff6600" /></label>
       <button id="load">Cargar</button>
@@ -235,9 +239,21 @@
     window.addEventListener('resize', function () { if (in3ds) applyHeight(); });
     if (narrow.addEventListener) narrow.addEventListener('change', applyHeight);
 
+    // Consentimiento de cookies de ESTA página → a la tienda (docs/embed-consentimiento-para-webs-que-incrustan.md):
+    // al recibir mt-embed:ready (cada página del iframe) y cada vez que cambia. «Sin responder» = no se envía nada y la
+    // tienda pregunta con su propia línea. ?consent=granted|denied en la URL de esta página lo preselecciona.
+    var consentSel = document.getElementById('consent');
+    try { var qc = new URL(location.href).searchParams.get('consent'); if (qc === 'granted' || qc === 'denied') consentSel.value = qc; } catch (x) {}
+    function sendConsent() {
+      if (!consentSel.value || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage({ type: 'mt-embed:consent', value: consentSel.value }, STORE_ORIGIN);
+    }
+    consentSel.addEventListener('change', sendConsent);
+
     window.addEventListener('message', function (e) {
       if (e.origin !== STORE_ORIGIN) return;              // solo la tienda real
       var d = e.data;
+      if (d && d.type === 'mt-embed:ready') { sendConsent(); return; }
       if (d && d.type === 'mt-embed:height' && typeof d.height === 'number') { lastHeight = d.height; applyHeight(); return; }
       // 3D Secure (docs/embed-3ds-para-webs-que-incrustan.md): al abrirse, recuadro a la vista y con el alto de la
       // pantalla; al cerrarse, vuelve a la última altura que pidió la tienda.
