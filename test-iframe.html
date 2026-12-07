@@ -157,6 +157,7 @@
     var accentOn = document.getElementById('accentOn');
     var accentIn = document.getElementById('accent');
     var stage = document.querySelector('.stage');
+    var MT_CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref'];
     function embedSrc(s) {
       try {
         var u = new URL(s, STORE_ORIGIN); u.searchParams.set('embed', '1'); u.searchParams.set('lang', langSel.value || 'es');
@@ -165,6 +166,10 @@
         if (t === 'light' || t === 'dark') u.searchParams.set('theme', t);
         if (t === 'transparent') { u.searchParams.set('theme', 'light'); u.searchParams.set('bg', 'transparent'); }
         if (accentOn.checked) u.searchParams.set('accent', accentIn.value.replace('#', ''));
+        // Atribución (docs/embed-atribucion-para-webs-que-incrustan.md): los parámetros de campaña de ESTA página pasan
+        // al iframe, para que la compra sepa de dónde vino el visitante (el iframe no puede leer la URL de su madre).
+        var here = new URLSearchParams(location.search);
+        MT_CAMPAIGN_KEYS.forEach(function (k) { var v = here.get(k); if (v && !u.searchParams.get(k)) u.searchParams.set(k, v); });
         // Fondo del «sitio» detrás del iframe: blanco en claro/transparente (como una web normal), negro si no.
         stage.style.background = (t === 'light' || t === 'transparent') ? '#ffffff' : '#000';
         return u.toString();
