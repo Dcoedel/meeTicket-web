@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dcoedel.meeticket",
+      "sha256_cert_fingerprints": [
+        "EF:86:96:88:11:0B:EC:28:9F:9C:86:A7:B4:40:C1:AE:37:CD:A4:26:D3:31:09:F2:B7:81:DE:8C:32:44:A7:55",
+        "C7:DD:84:34:84:BD:37:DB:C7:0C:FA:67:E4:63:A3:1C:A6:B2:7D:A6:33:2D:45:F6:1C:55:7A:96:97:62:44:32",
+        "EE:08:BC:03:FD:1A:52:2F:02:0F:32:2D:A0:9E:B5:84:BE:CC:43:7A:7F:DA:D2:20:8E:C0:89:32:2C:F2:E4:E5"
+      ]
+    }
+  }
+]

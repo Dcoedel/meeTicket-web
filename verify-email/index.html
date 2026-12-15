@@ -1,92 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>meeTicket — Verificar email</title>
-  <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body class="center">
-  <div class="container">
-    <div class="logo">meeTicket</div>
-    <div class="card">
-      <!-- Loading -->
-      <div id="state-loading">
-        <div class="spinner"></div>
-        <h2>Verificando tu email...</h2>
-        <p>Espera un momento, estamos confirmando tu cuenta.</p>
-      </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meeTicket — Verificar email</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="center">
+    <div class="container">
+      <div class="logo">meeTicket</div>
+      <div class="card">
+        <!-- Loading -->
+        <div id="state-loading">
+          <div class="spinner"></div>
+          <h2 data-i18n="loadingTitle">Verificando tu email…</h2>
+          <p data-i18n="loadingBody">Espera un momento, estamos confirmando tu cuenta.</p>
+        </div>
 
-      <!-- Success -->
-      <div id="state-success" class="hidden">
-        <div class="icon">&#10003;</div>
-        <h2 class="success">Email verificado</h2>
-        <p>Tu cuenta ha sido activada correctamente.</p>
-        <a href="meeticket://login" class="btn">Abrir meeTicket</a>
-        <p style="margin-top:16px;font-size:13px;color:var(--text-3);">Si el boton no abre la app, abre meeTicket manualmente e inicia sesion.</p>
-      </div>
+        <!-- Success -->
+        <div id="state-success" class="hidden">
+          <div class="icon">&#10003;</div>
+          <h2 class="success" data-i18n="successTitle">Email verificado</h2>
+          <p data-i18n="successBody">Tu cuenta ha sido activada correctamente.</p>
+          <a href="meeticket://login" class="btn" data-i18n="open">Abrir meeTicket</a>
+          <p
+            style="margin-top: 16px; font-size: 13px; color: var(--text-3)"
+            data-i18n="successHint"
+          >
+            Si el botón no abre la app, abre meeTicket manualmente e inicia sesión.
+          </p>
+        </div>
 
-      <!-- Error -->
-      <div id="state-error" class="hidden">
-        <div class="icon">&#10007;</div>
-        <h2 class="error">No se pudo verificar</h2>
-        <p id="error-message">El enlace de verificacion no es valido o ha expirado.</p>
-        <p>Abre la app meeTicket e inicia sesion para solicitar un nuevo email de verificacion.</p>
-      </div>
+        <!-- Error -->
+        <div id="state-error" class="hidden">
+          <div class="icon">&#10007;</div>
+          <h2 class="error" data-i18n="errorTitle">No se pudo verificar</h2>
+          <p id="error-message" data-i18n="errorInvalid">
+            El enlace de verificación no es válido o ha caducado.
+          </p>
+          <p data-i18n="errorHint">
+            Abre la app meeTicket e inicia sesión para pedir un nuevo email de verificación.
+          </p>
+        </div>
 
-      <!-- No token -->
-      <div id="state-no-token" class="hidden">
-        <div class="icon">&#128279;</div>
-        <h2>Enlace incompleto</h2>
-        <p>Este enlace no contiene un token de verificacion. Comprueba que has copiado la URL completa del email.</p>
+        <!-- No token -->
+        <div id="state-no-token" class="hidden">
+          <div class="icon">&#128279;</div>
+          <h2 data-i18n="noTokenTitle">Enlace incompleto</h2>
+          <p data-i18n="noTokenBody">
+            Este enlace no contiene el código de verificación. Comprueba que has copiado la
+            dirección completa del email.
+          </p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    (async function () {
-      const params = new URLSearchParams(window.location.search);
-      const token = params.get('token');
-
-      const loading = document.getElementById('state-loading');
-      const success = document.getElementById('state-success');
-      const error = document.getElementById('state-error');
-      const noToken = document.getElementById('state-no-token');
-      const errorMsg = document.getElementById('error-message');
-
-      function show(el) {
-        loading.classList.add('hidden');
-        success.classList.add('hidden');
-        error.classList.add('hidden');
-        noToken.classList.add('hidden');
-        el.classList.remove('hidden');
+    <script>
+      // Textos en los 7 idiomas de meeTicket. El idioma: ?lang=xx o el del navegador; si no es ninguno de estos, español.
+      var I18N = {
+        es: {
+          title: 'meeTicket — Verificar email',
+          loadingTitle: 'Verificando tu email…',
+          loadingBody: 'Espera un momento, estamos confirmando tu cuenta.',
+          successTitle: 'Email verificado',
+          successBody: 'Tu cuenta ha sido activada correctamente.',
+          open: 'Abrir meeTicket',
+          successHint: 'Si el botón no abre la app, abre meeTicket manualmente e inicia sesión.',
+          errorTitle: 'No se pudo verificar',
+          errorInvalid: 'El enlace de verificación no es válido o ha caducado.',
+          errorNetwork: 'Error de conexión. Comprueba tu conexión a internet e inténtalo de nuevo.',
+          errorHint:
+            'Abre la app meeTicket e inicia sesión para pedir un nuevo email de verificación.',
+          noTokenTitle: 'Enlace incompleto',
+          noTokenBody:
+            'Este enlace no contiene el código de verificación. Comprueba que has copiado la dirección completa del email.',
+        },
+        en: {
+          title: 'meeTicket — Verify email',
+          loadingTitle: 'Verifying your email…',
+          loadingBody: 'Just a moment, we are confirming your account.',
+          successTitle: 'Email verified',
+          successBody: 'Your account has been activated.',
+          open: 'Open meeTicket',
+          successHint: 'If the button does not open the app, open meeTicket yourself and sign in.',
+          errorTitle: 'Could not verify',
+          errorInvalid: 'The verification link is not valid or has expired.',
+          errorNetwork: 'Connection error. Check your internet connection and try again.',
+          errorHint: 'Open the meeTicket app and sign in to request a new verification email.',
+          noTokenTitle: 'Incomplete link',
+          noTokenBody:
+            'This link does not contain the verification code. Check that you copied the full address from the email.',
+        },
+        de: {
+          title: 'meeTicket — E-Mail bestätigen',
+          loadingTitle: 'Deine E-Mail wird bestätigt…',
+          loadingBody: 'Einen Moment bitte, wir bestätigen dein Konto.',
+          successTitle: 'E-Mail bestätigt',
+          successBody: 'Dein Konto wurde erfolgreich aktiviert.',
+          open: 'meeTicket öffnen',
+          successHint:
+            'Wenn sich die App über die Schaltfläche nicht öffnet, öffne meeTicket selbst und melde dich an.',
+          errorTitle: 'Bestätigung nicht möglich',
+          errorInvalid: 'Der Bestätigungslink ist ungültig oder abgelaufen.',
+          errorNetwork: 'Verbindungsfehler. Prüfe deine Internetverbindung und versuche es erneut.',
+          errorHint:
+            'Öffne die meeTicket-App und melde dich an, um eine neue Bestätigungs-E-Mail anzufordern.',
+          noTokenTitle: 'Unvollständiger Link',
+          noTokenBody:
+            'Dieser Link enthält keinen Bestätigungscode. Prüfe, ob du die vollständige Adresse aus der E-Mail kopiert hast.',
+        },
+        fr: {
+          title: 'meeTicket — Vérifier l’e-mail',
+          loadingTitle: 'Vérification de ton e-mail…',
+          loadingBody: 'Un instant, nous confirmons ton compte.',
+          successTitle: 'E-mail vérifié',
+          successBody: 'Ton compte a bien été activé.',
+          open: 'Ouvrir meeTicket',
+          successHint:
+            'Si le bouton n’ouvre pas l’application, ouvre meeTicket toi-même et connecte-toi.',
+          errorTitle: 'Vérification impossible',
+          errorInvalid: 'Le lien de vérification n’est pas valide ou a expiré.',
+          errorNetwork: 'Erreur de connexion. Vérifie ta connexion internet et réessaie.',
+          errorHint:
+            'Ouvre l’application meeTicket et connecte-toi pour demander un nouvel e-mail de vérification.',
+          noTokenTitle: 'Lien incomplet',
+          noTokenBody:
+            'Ce lien ne contient pas le code de vérification. Vérifie que tu as copié l’adresse complète de l’e-mail.',
+        },
+        it: {
+          title: 'meeTicket — Verifica e-mail',
+          loadingTitle: 'Stiamo verificando la tua e-mail…',
+          loadingBody: 'Un momento, stiamo confermando il tuo account.',
+          successTitle: 'E-mail verificata',
+          successBody: 'Il tuo account è stato attivato correttamente.',
+          open: 'Apri meeTicket',
+          successHint: 'Se il pulsante non apre l’app, apri meeTicket manualmente e accedi.',
+          errorTitle: 'Impossibile verificare',
+          errorInvalid: 'Il link di verifica non è valido o è scaduto.',
+          errorNetwork: 'Errore di connessione. Controlla la connessione a internet e riprova.',
+          errorHint: 'Apri l’app meeTicket e accedi per richiedere una nuova e-mail di verifica.',
+          noTokenTitle: 'Link incompleto',
+          noTokenBody:
+            'Questo link non contiene il codice di verifica. Controlla di aver copiato l’indirizzo completo dall’e-mail.',
+        },
+        nl: {
+          title: 'meeTicket — E-mail bevestigen',
+          loadingTitle: 'Je e-mail wordt bevestigd…',
+          loadingBody: 'Een moment, we bevestigen je account.',
+          successTitle: 'E-mail bevestigd',
+          successBody: 'Je account is geactiveerd.',
+          open: 'meeTicket openen',
+          successHint: 'Opent de knop de app niet? Open meeTicket zelf en log in.',
+          errorTitle: 'Bevestigen mislukt',
+          errorInvalid: 'De bevestigingslink is ongeldig of verlopen.',
+          errorNetwork: 'Verbindingsfout. Controleer je internetverbinding en probeer het opnieuw.',
+          errorHint:
+            'Open de meeTicket-app en log in om een nieuwe bevestigingsmail aan te vragen.',
+          noTokenTitle: 'Onvolledige link',
+          noTokenBody:
+            'Deze link bevat geen bevestigingscode. Controleer of je het volledige adres uit de e-mail hebt gekopieerd.',
+        },
+        pl: {
+          title: 'meeTicket — Weryfikacja e-maila',
+          loadingTitle: 'Weryfikujemy Twój e-mail…',
+          loadingBody: 'Chwileczkę, potwierdzamy Twoje konto.',
+          successTitle: 'E-mail zweryfikowany',
+          successBody: 'Twoje konto zostało aktywowane.',
+          open: 'Otwórz meeTicket',
+          successHint:
+            'Jeśli przycisk nie otwiera aplikacji, otwórz meeTicket samodzielnie i zaloguj się.',
+          errorTitle: 'Nie udało się zweryfikować',
+          errorInvalid: 'Link weryfikacyjny jest nieprawidłowy lub wygasł.',
+          errorNetwork: 'Błąd połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.',
+          errorHint:
+            'Otwórz aplikację meeTicket i zaloguj się, aby poprosić o nowy e-mail weryfikacyjny.',
+          noTokenTitle: 'Niepełny link',
+          noTokenBody:
+            'Ten link nie zawiera kodu weryfikacyjnego. Sprawdź, czy skopiowano pełny adres z e-maila.',
+        },
+      };
+      function pickLang() {
+        var q = (new URLSearchParams(window.location.search).get('lang') || '')
+          .slice(0, 2)
+          .toLowerCase();
+        if (I18N[q]) return q;
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length; i++) {
+          var l = String(prefs[i] || '')
+            .slice(0, 2)
+            .toLowerCase();
+          if (I18N[l]) return l;
+        }
+        return 'es';
       }
+      var lang = pickLang();
+      var t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        el.textContent = t[el.getAttribute('data-i18n')];
+      });
 
-      if (!token) {
-        show(noToken);
-        return;
-      }
+      (async function () {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
 
-      try {
-        const res = await fetch('https://api.meeticket.app/auth/verify-email', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: token }),
-        });
-        const data = await res.json();
+        const loading = document.getElementById('state-loading');
+        const success = document.getElementById('state-success');
+        const error = document.getElementById('state-error');
+        const noToken = document.getElementById('state-no-token');
+        const errorMsg = document.getElementById('error-message');
 
-        if (res.ok && data.success) {
-          show(success);
-        } else {
-          errorMsg.textContent = (data.error && data.error.message) || data.error || 'El enlace no es valido o ha expirado.';
+        function show(el) {
+          loading.classList.add('hidden');
+          success.classList.add('hidden');
+          error.classList.add('hidden');
+          noToken.classList.add('hidden');
+          el.classList.remove('hidden');
+        }
+
+        if (!token) {
+          show(noToken);
+          return;
+        }
+
+        try {
+          const res = await fetch('https://api.meeticket.app/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token }),
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            show(success);
+          } else {
+            // El servidor solo tiene un error (enlace no válido o caducado): el texto, en el idioma de la página.
+            errorMsg.textContent = t.errorInvalid;
+            show(error);
+          }
+        } catch (e) {
+          errorMsg.textContent = t.errorNetwork;
           show(error);
         }
-      } catch (e) {
-        errorMsg.textContent = 'Error de conexion. Comprueba tu internet e intentalo de nuevo.';
-        show(error);
-      }
-    })();
-  </script>
-</body>
+      })();
+    </script>
+  </body>
 </html>
