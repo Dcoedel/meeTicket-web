@@ -409,7 +409,8 @@
 
       // ---- utilidades de datos (todo texto va por textContent; nunca innerHTML con datos de API) ----
       function minPriceCents(ev) {
-        var ps = (ev.sections || []).map(function (s) { return s.price; }).filter(function (p) { return typeof p === 'number'; });
+        // Precio FINAL (gastos de gestión incluidos, campo finalPrice del servidor); API anterior → price.
+        var ps = (ev.sections || []).map(function (s) { return typeof s.finalPrice === 'number' ? s.finalPrice : s.price; }).filter(function (p) { return typeof p === 'number'; });
         return ps.length ? Math.min.apply(null, ps) : null;
       }
       function euros(cents) {
